@@ -1,0 +1,250 @@
+{
+ "meta": {
+  "files": 5357,
+  "skipped": {
+   "excluded_utility": 1,
+   "non_kwh_units": 6,
+   "parse_error": 0
+  },
+  "rates_evaluated": 5350,
+  "pwf_e": 16.94191,
+  "year": 2023,
+  "loads_kwh": {
+   "typical_10800": 10800,
+   "high_18000": 18000,
+   "low_summer_4000": 4000
+  }
+ },
+ "by_load": {
+  "high_18000": {
+   "rates": 5350,
+   "median_tariff_bill": 1948.64,
+   "rates_gap_over_1pct": 617,
+   "rates_gap_over_5pct": 182,
+   "rates_gap_over_1_dollar": 929,
+   "max_abs_gap_pct": 300.0,
+   "conventions": {
+    "tier_limits": {
+     "rates_moved_over_1_dollar": 905,
+     "share_of_rates_pct": 16.9,
+     "rates_over_1pct": 598,
+     "rates_over_5pct": 169,
+     "median_effect_dollars": 17.23,
+     "median_effect_pct": 0.97,
+     "p90_abs_effect_pct": 7.71,
+     "max_abs_effect_pct": 300.0,
+     "undercharged": 227,
+     "overcharged": 678
+    },
+    "tier_ladder": {
+     "rates_moved_over_1_dollar": 20,
+     "share_of_rates_pct": 0.4,
+     "rates_over_1pct": 16,
+     "rates_over_5pct": 11,
+     "median_effect_dollars": -123.91,
+     "median_effect_pct": -5.76,
+     "p90_abs_effect_pct": 16.93,
+     "max_abs_effect_pct": 44.51,
+     "undercharged": 13,
+     "overcharged": 7
+    },
+    "tier_allocation": {
+     "rates_moved_over_1_dollar": 19,
+     "share_of_rates_pct": 0.4,
+     "rates_over_1pct": 10,
+     "rates_over_5pct": 5,
+     "median_effect_dollars": -21.31,
+     "median_effect_pct": -1.19,
+     "p90_abs_effect_pct": 9.04,
+     "max_abs_effect_pct": 23.49,
+     "undercharged": 19,
+     "overcharged": 0
+    },
+    "daily_charge_days": {
+     "rates_moved_over_1_dollar": 2,
+     "share_of_rates_pct": 0.0,
+     "rates_over_1pct": 0,
+     "rates_over_5pct": 0,
+     "median_effect_dollars": 2.09,
+     "median_effect_pct": 0.04,
+     "p90_abs_effect_pct": 0.04,
+     "max_abs_effect_pct": 0.04,
+     "undercharged": 0,
+     "overcharged": 2
+    },
+    "min_charge_pwf": {
+     "rates_moved_over_1_dollar": 2,
+     "share_of_rates_pct": 0.0,
+     "rates_over_1pct": 2,
+     "rates_over_5pct": 2,
+     "median_effect_dollars": -63.59,
+     "median_effect_pct": -80.29,
+     "p90_abs_effect_pct": 80.6,
+     "max_abs_effect_pct": 80.68,
+     "undercharged": 2,
+     "overcharged": 0
+    }
+   }
+  },
+  "low_summer_4000": {
+   "rates": 5350,
+   "median_tariff_bill": 559.03,
+   "rates_gap_over_1pct": 292,
+   "rates_gap_over_5pct": 103,
+   "rates_gap_over_1_dollar": 382,
+   "max_abs_gap_pct": 188.42,
+   "conventions": {
+    "tier_limits": {
+     "rates_moved_over_1_dollar": 328,
+     "share_of_rates_pct": 6.1,
+     "rates_over_1pct": 245,
+     "rates_over_5pct": 70,
+     "median_effect_dollars": 7.2,
+     "median_effect_pct": 1.44,
+     "p90_abs_effect_pct": 8.75,
+     "max_abs_effect_pct": 188.42,
+     "undercharged": 43,
+     "overcharged": 285
+    },
+    "tier_ladder": {
+     "rates_moved_over_1_dollar": 12,
+     "share_of_rates_pct": 0.2,
+     "rates_over_1pct": 11,
+     "rates_over_5pct": 8,
+     "median_effect_dollars": -48.43,
+     "median_effect_pct": -7.15,
+     "p90_abs_effect_pct": 10.64,
+     "max_abs_effect_pct": 12.42,
+     "undercharged": 10,
+     "overcharged": 2
+    },
+    "tier_allocation": {
+     "rates_moved_over_1_dollar": 12,
+     "share_of_rates_pct": 0.2,
+     "rates_over_1pct": 7,
+     "rates_over_5pct": 0,
+     "median_effect_dollars": -11.21,
+     "median_effect_pct": -1.14,
+     "p90_abs_effect_pct": 2.57,
+     "max_abs_effect_pct": 3.92,
+     "undercharged": 12,
+     "overcharged": 0
+    },
+    "daily_charge_days": {
+     "rates_moved_over_1_dollar": 2,
+     "share_of_rates_pct": 0.0,
+     "rates_over_1pct": 0,
+     "rates_over_5pct": 0,
+     "median_effect_dollars": 2.08,
+     "median_effect_pct": 0.06,
+     "p90_abs_effect_pct": 0.06,
+     "max_abs_effect_pct": 0.06,
+     "undercharged": 0,
+     "overcharged": 2
+    },
+    "min_charge_basis": {
+     "rates_moved_over_1_dollar": 45,
+     "share_of_rates_pct": 0.8,
+     "rates_over_1pct": 39,
+     "rates_over_5pct": 23,
+     "median_effect_dollars": -20.13,
+     "median_effect_pct": -5.01,
+     "p90_abs_effect_pct": 16.62,
+     "max_abs_effect_pct": 28.65,
+     "undercharged": 45,
+     "overcharged": 0
+    },
+    "min_charge_pwf": {
+     "rates_moved_over_1_dollar": 7,
+     "share_of_rates_pct": 0.1,
+     "rates_over_1pct": 7,
+     "rates_over_5pct": 7,
+     "median_effect_dollars": -74.53,
+     "median_effect_pct": -37.68,
+     "p90_abs_effect_pct": 94.1,
+     "max_abs_effect_pct": 94.1,
+     "undercharged": 7,
+     "overcharged": 0
+    }
+   }
+  },
+  "typical_10800": {
+   "rates": 5350,
+   "median_tariff_bill": 1246.69,
+   "rates_gap_over_1pct": 428,
+   "rates_gap_over_5pct": 152,
+   "rates_gap_over_1_dollar": 751,
+   "max_abs_gap_pct": 382.96,
+   "conventions": {
+    "tier_limits": {
+     "rates_moved_over_1_dollar": 731,
+     "share_of_rates_pct": 13.7,
+     "rates_over_1pct": 411,
+     "rates_over_5pct": 139,
+     "median_effect_dollars": 9.0,
+     "median_effect_pct": 0.77,
+     "p90_abs_effect_pct": 6.69,
+     "max_abs_effect_pct": 382.96,
+     "undercharged": 192,
+     "overcharged": 539
+    },
+    "tier_ladder": {
+     "rates_moved_over_1_dollar": 18,
+     "share_of_rates_pct": 0.3,
+     "rates_over_1pct": 15,
+     "rates_over_5pct": 10,
+     "median_effect_dollars": -107.24,
+     "median_effect_pct": -6.85,
+     "p90_abs_effect_pct": 17.32,
+     "max_abs_effect_pct": 33.09,
+     "undercharged": 13,
+     "overcharged": 5
+    },
+    "tier_allocation": {
+     "rates_moved_over_1_dollar": 15,
+     "share_of_rates_pct": 0.3,
+     "rates_over_1pct": 11,
+     "rates_over_5pct": 1,
+     "median_effect_dollars": -48.25,
+     "median_effect_pct": -2.99,
+     "p90_abs_effect_pct": 4.33,
+     "max_abs_effect_pct": 20.99,
+     "undercharged": 15,
+     "overcharged": 0
+    },
+    "daily_charge_days": {
+     "rates_moved_over_1_dollar": 2,
+     "share_of_rates_pct": 0.0,
+     "rates_over_1pct": 0,
+     "rates_over_5pct": 0,
+     "median_effect_dollars": 2.09,
+     "median_effect_pct": 0.05,
+     "p90_abs_effect_pct": 0.05,
+     "max_abs_effect_pct": 0.05,
+     "undercharged": 0,
+     "overcharged": 2
+    },
+    "min_charge_pwf": {
+     "rates_moved_over_1_dollar": 2,
+     "share_of_rates_pct": 0.0,
+     "rates_over_1pct": 2,
+     "rates_over_5pct": 2,
+     "median_effect_dollars": -69.53,
+     "median_effect_pct": -87.79,
+     "p90_abs_effect_pct": 88.29,
+     "max_abs_effect_pct": 88.41,
+     "undercharged": 2,
+     "overcharged": 0
+    }
+   }
+  }
+ },
+ "structure": {
+  "rates": 5350,
+  "three_plus_tiers": 1027,
+  "ladder_differs_within_month": 23,
+  "daily_fixed_charge": 64,
+  "monthly_min_charge": 185,
+  "annual_min_charge": 4
+ }
+}

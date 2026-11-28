@@ -1,0 +1,18 @@
+reopt-billcheck
+Copyright 2026 Andrew Morrissey
+
+Licensed under the Apache License, Version 2.0 (LICENSE).
+
+This repository redistributes, in cases/, material from:
+
+* REopt.jl (https://github.com/NatLabRockies/REopt.jl, commit 274cf686), Apache License 2.0
+  (third_party/REopt.jl-LICENSE): URDB rate fixtures from test/scenarios and load
+  profiles derived from data/load_profiles/electric (DOE commercial reference buildings,
+  Baltimore).
+* REopt_API (https://github.com/NatLabRockies/REopt_API, commit bbe45b5), BSD 3-Clause
+  (third_party/REopt_API-LICENSE): URDB rate fixtures from reo/tests and proforma/tests.
+* OpenStudio-HPXML (https://github.com/NREL/OpenStudio-HPXML, commit c1b8691), BSD 3-Clause
+  (third_party/OpenStudio-HPXML-LICENSE.md): residential URDB records from
+  ReportUtilityBills/resources/detailed_rates/openei_rates.zip.
+* The underlying rate records come from the OpenEI U.S. Utility Rate Database
+  (https://apps.openei.org/USURDB/), published under Creative Commons Zero.

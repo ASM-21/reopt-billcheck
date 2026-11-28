@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "reopt-billcheck: an independent year-one bill check for URDB rates and REopt.jl"
+authors:
+  - family-names: Morrissey
+    given-names: Andrew
+    orcid: "https://orcid.org/0009-0004-8758-2687"
+version: 0.1.0
+date-released: 2026-11-28
+license: Apache-2.0
+repository-code: "https://github.com/ASM-21/reopt-billcheck"
+keywords: [REopt, URDB, utility rates, tariff, bill calculation, distributed energy resources]

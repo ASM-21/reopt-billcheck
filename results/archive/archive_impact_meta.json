@@ -1,0 +1,16 @@
+{
+ "files": 5357,
+ "skipped": {
+  "excluded_utility": 1,
+  "non_kwh_units": 6,
+  "parse_error": 0
+ },
+ "rates_evaluated": 5350,
+ "pwf_e": 16.94191,
+ "year": 2023,
+ "loads_kwh": {
+  "typical_10800": 10800,
+  "high_18000": 18000,
+  "low_summer_4000": 4000
+ }
+}

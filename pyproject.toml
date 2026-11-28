@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "reopt-billcheck"
+version = "0.1.0"
+description = "Independent year-one utility bill calculator for URDB rates, built to cross-check REopt.jl"
+readme = "README.md"
+license = {text = "Apache-2.0"}
+authors = [{name = "Andrew Morrissey"}]
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "scipy>=1.10"]
+keywords = ["REopt", "URDB", "utility rates", "tariff", "bill calculation", "distributed energy"]
+
+[project.optional-dependencies]
+analysis = ["pandas>=2.0"]
+test = ["pytest>=7"]
+
+[project.urls]
+Repository = "https://github.com/ASM-21/reopt-billcheck"
+
+[tool.setuptools]
+packages = ["billcheck"]
