@@ -19,7 +19,7 @@ URDB writes `max` as a cumulative upper bound (1,025 of 1,027 multi-tier residen
 
 Across the 5,350 residential archive rates at 10,800 kWh/yr, the tier reading alone moves 731 of 5,350 rates by more than $1, 411 by more than 1% and 139 by more than 5%; 539 are over-billed and 192 under-billed. At 18,000 kWh/yr the counts are 905, 598 and 169. The largest gaps come from entries that encode a step charge as a 1 kWh tier, such as City of Springville UT (`max` 400, then 401 at $1.00), which only make sense as cumulative bounds.
 
-Falsified if: URDB documents `max` as a block size, or REopt converts the limits somewhere upstream of the big-M functions. Neither is the case in the code read for this run.
+The URDB API documentation types `max` as a decimal without saying which reading is meant; the data and SAM's implementation are the evidence. Falsified if URDB documents `max` as a block size, or if REopt converts the limits somewhere upstream of the big-M functions; the code read for this run does not.
 
 ## 3. The minimum charge almost never applies
 
