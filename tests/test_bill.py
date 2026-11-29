@@ -207,3 +207,21 @@ def test_attribution_sums_to_the_whole_gap():
     a = attribute(r, kw, 2023, 4, pwf_e=15.0)
     assert sum(a["effects"].values()) == pytest.approx(a["reopt_convention_total"] - a["tariff_total"])
     assert a["effects"]["daily_charge_days"] == pytest.approx(0.25)
+
+
+# ---- daily tiers (REopt #540) ------------------------------------------------------
+def test_kwh_daily_limits_scale_with_profile_days():
+    # 0-10 kWh/day at 0.30, above at 0.40; 15 kWh/day all year in 2024.
+    # Every profile day bills 10*0.30 + 5*0.40 = 5.00, and the 2024 profile has 365 days
+    # (Feb 29 kept, Dec 31 dropped): 1825.00. February alone: 29 * 5.00 = 145.00.
+    r = rate(energyratestructure=[[{"max": 10, "rate": 0.30, "unit": "kWh daily"},
+                                   {"rate": 0.40, "unit": "kWh daily"}]])
+    b = year_one_bill(r, np.full(8760, 15 / 24), 2024)
+    assert b["energy"] == pytest.approx(1825.0)
+    assert b["monthly"]["energy"][1] == pytest.approx(145.0)
+
+
+def test_demand_normalized_energy_tiers_are_refused():
+    r = rate(energyratestructure=[[{"max": 200, "rate": 0.10, "unit": "kWh/kW"}, {"rate": 0.06, "unit": "kWh/kW"}]])
+    with pytest.raises(ValueError):
+        year_one_bill(r, np.ones(8760), 2023)

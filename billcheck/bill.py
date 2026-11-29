@@ -108,26 +108,37 @@ def _period_index(rate: Rate, tl: Timeline, weekday_sched, weekend_sched) -> np.
     return np.where(tl.weekend, we[m, tl.hour], wk[m, tl.hour])
 
 
+def _monthly_limits(tiers: list[Tier], days: int) -> list[Tier]:
+    """'kWh daily' limits apply every day, so a month's limit is the daily one times
+    the days that month has in the load profile (30 for a leap-year December)."""
+    return [replace(t, max=t.max * days) if t.unit == "kWh daily" and t.max != INF else t for t in tiers]
+
+
 def energy_charges(rate: Rate, load_kw: np.ndarray, tl: Timeline, c: Conventions, notes: list):
     period = _period_index(rate, tl, rate.energy_weekday, rate.energy_weekend)
+    bad = {t.unit for p in rate.energy for t in p} - {"kWh", "kWh daily"}
+    if bad:
+        raise ValueError(f"energy tier units {sorted(bad)} are not modelled")
     kwh = load_kw * tl.hours_per_step
     n_tiers = rate.n_energy_tiers()
     monthly = np.zeros(12)
     for m in range(1, 13):
         sel = tl.month == m
+        days = int(sel.sum()) // (24 * tl.steps_per_hour)
+        energy = [_monthly_limits(p, days) for p in rate.energy]
         E = {int(p): float(kwh[sel & (period == p)].sum()) for p in np.unique(period[sel])}
         T = sum(E.values())
         if T <= 0:
             continue
         if n_tiers == 1:
-            monthly[m - 1] = sum(e * rate.energy[p][0].price for p, e in E.items())
+            monthly[m - 1] = sum(e * energy[p][0].price for p, e in E.items())
             continue
 
         if c.tier_ladder == "first_weekday_hour":
             ladder_p = rate.energy_weekday[m - 1][0]
-            ladder = _extend(rate.energy[ladder_p], n_tiers)
+            ladder = _extend(energy[ladder_p], n_tiers)
             caps = tier_caps(ladder, c.tier_limits)
-            prices = {p: [t.price for t in _extend(rate.energy[p], n_tiers)] for p in E}
+            prices = {p: [t.price for t in _extend(energy[p], n_tiers)] for p in E}
             if c.tier_allocation == "least_cost":
                 divisor = tl.steps_per_hour if c.tier_fill_check == "kw_sum" else 1
                 monthly[m - 1] = _optimizer_tiers(E, caps, prices, divisor, notes, m)
@@ -139,7 +150,7 @@ def energy_charges(rate: Rate, load_kw: np.ndarray, tl: Timeline, c: Conventions
             # Each period's own ladder applied to the month's total usage.
             cost = 0.0
             for p, e in E.items():
-                tiers = rate.energy[p]
+                tiers = energy[p]
                 amounts, overflow = fill(T, tier_caps(tiers, c.tier_limits))
                 amounts[-1] += overflow
                 cost += e / T * sum(a * t.price for a, t in zip(amounts, tiers))

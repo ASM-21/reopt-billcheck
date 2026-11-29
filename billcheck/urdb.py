@@ -129,6 +129,21 @@ def load(source: str | Path | dict) -> Rate:
     return r
 
 
+def api_shape(record: dict) -> dict:
+    """URDB's CSV export (and archives built from it) writes dates as strings; the API,
+    which is what REopt downloads, returns Unix timestamps. Convert back."""
+    import datetime as dt
+    r = dict(record)
+    for k in ("startdate", "enddate"):
+        if isinstance(r.get(k), str):
+            day = dt.datetime.fromisoformat(r[k].split(" ")[0]).replace(tzinfo=dt.timezone.utc)
+            r[k] = int(day.timestamp())
+    r.pop("latest_update", None)
+    if "name" in r:
+        r["name"] = str(r["name"])
+    return r
+
+
 def _validate(r: Rate) -> None:
     if not r.energy:
         raise ValueError(f"{r.label}: no energyratestructure")

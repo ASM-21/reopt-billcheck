@@ -42,7 +42,7 @@ At 4 steps per hour the tier fill-order check treats a tier as full at a quarter
 - `$/day` charges use 30.4375 days per month: +$4.92/yr on PG&E E-19 ($19.71/day). Documented, deliberate, small.
 - One tier ladder per month (REopt #538): Sterling MA -33.1%, Green Mountain Power -8.7%. 23 of 5,350 residential rates have ladders that differ within a month.
 - When periods tier differently, REopt's optimizer assigns tiers to whichever period's kWh minimizes cost; the tariff reading allocates proportionally. Green Mountain Power: -$56.30 of its gap.
-- `kWh daily` tiers stop the run (REopt #540): SCE residential raised an exception of type `Nothing`.
+- `kWh daily` tiers stop the run (REopt #540): SCE residential raised an exception of type `Nothing`. The `daily-energy-tiers` branch reads each such limit as daily, times the days the month has in the profile. On it, all 10 daily-tier cases (the archive's five `kWh daily` rates in 2023 and 2024) solve and match the tariff reading within $0.61, the remainder being the 30.4375-day `$/day` convention.
 
 ## 7. After the fixes
 

@@ -65,6 +65,12 @@ def claims(master, patched, summary):
     ]
     t = summary["by_load"]["typical_10800"]["conventions"]["tier_limits"]
     out.append(("FINDINGS.md", f"{t['rates_moved_over_1_dollar']} of {summary['structure']['rates']:,} rates"))
+    daily_path = ROOT / "results/daily/crosscheck_daily_branch.json"
+    if daily_path.exists():
+        daily = json.loads(daily_path.read_text())
+        dmax = max(abs(r["gap_reopt_minus_tariff"]) for r in daily)
+        solved = sum(1 for r in daily if r.get("reopt_status") == "optimal")
+        out.append(("FINDINGS.md", f"all {solved} daily-tier cases (the archive's five `kWh daily` rates in 2023 and 2024) solve and match the tariff reading within {money(dmax)}"))
     if patched:
         ok = [r for r in patched.values() if r.get("reopt_status") == "optimal"]
         pres = max(abs(r["emulation_residual"]) for r in ok)

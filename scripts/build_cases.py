@@ -20,6 +20,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from billcheck import load  # noqa: E402
+from billcheck.urdb import api_shape  # noqa: E402
 from billcheck.calendar import timeline  # noqa: E402
 
 REOPT, REOPT_API, ARCHIVE, OUT = (Path(a) for a in sys.argv[1:5])
@@ -51,20 +52,6 @@ def fixture_rate(path: Path, *keys) -> dict:
 
 
 cases, loads_written = [], {}
-
-
-def api_shape(rate: dict) -> dict:
-    """The archive is built from URDB's CSV export, which writes dates as strings.
-    The API (what REopt downloads) returns Unix timestamps, so convert back."""
-    import datetime as dt
-    r = dict(rate)
-    for k in ("startdate", "enddate"):
-        if isinstance(r.get(k), str):
-            r[k] = int(dt.datetime.fromisoformat(r[k].split(" ")[0]).replace(tzinfo=dt.timezone.utc).timestamp())
-    r.pop("latest_update", None)
-    if "name" in r:
-        r["name"] = str(r["name"])
-    return r
 
 
 def add(cid, rate: dict, load_name, load_kw, year=2023, sph=1, why="", source=""):

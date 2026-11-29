@@ -1,0 +1,122 @@
+[
+ {
+  "id": "daily_0_2023",
+  "rate": "rates/daily_0.json",
+  "load": "loads/res.json",
+  "year": 2023,
+  "time_steps_per_hour": 1,
+  "why": "kWh daily tiers",
+  "source": "openei_rates.zip: City of Seattle Washington Utility Company - Schedule RSHResidential Shoreline (Effective 2025-01-01).json",
+  "label": "699ca201667f92e24b03244a",
+  "utility": "City of Seattle, Washington (Utility Company)",
+  "name": "Schedule RSH-Residential: Shoreline"
+ },
+ {
+  "id": "daily_0_2024",
+  "rate": "rates/daily_0.json",
+  "load": "loads/res.json",
+  "year": 2024,
+  "time_steps_per_hour": 1,
+  "why": "kWh daily tiers",
+  "source": "openei_rates.zip: City of Seattle Washington Utility Company - Schedule RSHResidential Shoreline (Effective 2025-01-01).json",
+  "label": "699ca201667f92e24b03244a",
+  "utility": "City of Seattle, Washington (Utility Company)",
+  "name": "Schedule RSH-Residential: Shoreline"
+ },
+ {
+  "id": "daily_1_2023",
+  "rate": "rates/daily_1.json",
+  "load": "loads/res.json",
+  "year": 2023,
+  "time_steps_per_hour": 1,
+  "why": "kWh daily tiers",
+  "source": "openei_rates.zip: City of Seattle Washington Utility Company - Schedule RSTResidential Tukwila (Effective 2025-01-01).json",
+  "label": "699ca265010c0a9b9b050fcf",
+  "utility": "City of Seattle, Washington (Utility Company)",
+  "name": "Schedule RST-Residential: Tukwila"
+ },
+ {
+  "id": "daily_1_2024",
+  "rate": "rates/daily_1.json",
+  "load": "loads/res.json",
+  "year": 2024,
+  "time_steps_per_hour": 1,
+  "why": "kWh daily tiers",
+  "source": "openei_rates.zip: City of Seattle Washington Utility Company - Schedule RSTResidential Tukwila (Effective 2025-01-01).json",
+  "label": "699ca265010c0a9b9b050fcf",
+  "utility": "City of Seattle, Washington (Utility Company)",
+  "name": "Schedule RST-Residential: Tukwila"
+ },
+ {
+  "id": "daily_2_2023",
+  "rate": "rates/daily_2.json",
+  "load": "loads/res.json",
+  "year": 2023,
+  "time_steps_per_hour": 1,
+  "why": "kWh daily tiers",
+  "source": "openei_rates.zip: Pacific Gas Electric Co - ETOU Option B Residential Time of Use Service All Baseline Regions (Effective 2019-04-01).json",
+  "label": "5cbf69645457a30817671083",
+  "utility": "Pacific Gas & Electric Co",
+  "name": "E-TOU Option B - Residential Time of Use Service (All Baseline Regions)"
+ },
+ {
+  "id": "daily_2_2024",
+  "rate": "rates/daily_2.json",
+  "load": "loads/res.json",
+  "year": 2024,
+  "time_steps_per_hour": 1,
+  "why": "kWh daily tiers",
+  "source": "openei_rates.zip: Pacific Gas Electric Co - ETOU Option B Residential Time of Use Service All Baseline Regions (Effective 2019-04-01).json",
+  "label": "5cbf69645457a30817671083",
+  "utility": "Pacific Gas & Electric Co",
+  "name": "E-TOU Option B - Residential Time of Use Service (All Baseline Regions)"
+ },
+ {
+  "id": "daily_3_2023",
+  "rate": "rates/daily_3.json",
+  "load": "loads/res.json",
+  "year": 2023,
+  "time_steps_per_hour": 1,
+  "why": "kWh daily tiers",
+  "source": "openei_rates.zip: Southern California Edison Co - Timeofuse Tiered Domestic NEM 20 TOUDB (Effective 2024-06-01).json",
+  "label": "66ce262f0f78ba14bd0796ff",
+  "utility": "Southern California Edison Co",
+  "name": "Time-of-use Tiered Domestic (NEM 2.0): TOU-D-B"
+ },
+ {
+  "id": "daily_3_2024",
+  "rate": "rates/daily_3.json",
+  "load": "loads/res.json",
+  "year": 2024,
+  "time_steps_per_hour": 1,
+  "why": "kWh daily tiers",
+  "source": "openei_rates.zip: Southern California Edison Co - Timeofuse Tiered Domestic NEM 20 TOUDB (Effective 2024-06-01).json",
+  "label": "66ce262f0f78ba14bd0796ff",
+  "utility": "Southern California Edison Co",
+  "name": "Time-of-use Tiered Domestic (NEM 2.0): TOU-D-B"
+ },
+ {
+  "id": "daily_4_2023",
+  "rate": "rates/daily_4.json",
+  "load": "loads/res.json",
+  "year": 2023,
+  "time_steps_per_hour": 1,
+  "why": "kWh daily tiers",
+  "source": "openei_rates.zip: Southern California Edison Co - Timeofuse Tiered Domestic NEM 20 TOUDBCPP (Effective 2024-06-01).json",
+  "label": "66d0daaa3b65a005370fc46b",
+  "utility": "Southern California Edison Co",
+  "name": "Time-of-use Tiered Domestic (NEM 2.0): TOU-D-B-CPP"
+ },
+ {
+  "id": "daily_4_2024",
+  "rate": "rates/daily_4.json",
+  "load": "loads/res.json",
+  "year": 2024,
+  "time_steps_per_hour": 1,
+  "why": "kWh daily tiers",
+  "source": "openei_rates.zip: Southern California Edison Co - Timeofuse Tiered Domestic NEM 20 TOUDBCPP (Effective 2024-06-01).json",
+  "label": "66d0daaa3b65a005370fc46b",
+  "utility": "Southern California Edison Co",
+  "name": "Time-of-use Tiered Domestic (NEM 2.0): TOU-D-B-CPP"
+ }
+]
