@@ -1,5 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
+type: software
 title: "reopt-billcheck: an independent year-one bill check for URDB rates and REopt.jl"
 authors:
   - family-names: Morrissey
@@ -9,4 +10,12 @@ version: 0.2.0
 date-released: 2026-11-29
 license: Apache-2.0
 repository-code: "https://github.com/ASM-21/reopt-billcheck"
+url: "https://github.com/ASM-21/reopt-billcheck"
+abstract: >-
+  An independent year-one bill calculator for URDB utility rates, written from
+  the URDB field definitions, used to check what REopt.jl bills on real
+  tariffs. In its REopt mode it switches on, one field at a time, the
+  conventions REopt uses, so each gap between the two readings of a tariff
+  traces to a named convention. FINDINGS.md has the
+  argument, scope and caveats.
 keywords: [REopt, URDB, utility rates, tariff, bill calculation, distributed energy resources]
