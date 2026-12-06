@@ -1,5 +1,7 @@
 # reopt-billcheck
 
+[![DOI](https://zenodo.org/badge/1478446535.svg)](https://zenodo.org/badge/latest-doi/1478446535)
+
 An independent year-one bill calculator for URDB utility rates, written from the URDB field definitions, used to check what REopt.jl bills on real tariffs.
 
 > Personal project. Not affiliated with, reviewed by, or endorsed by any employer. Public data and synthetic loads only; no non-public, proprietary, customer, or utility-internal data. Not produced on employer time or systems.
