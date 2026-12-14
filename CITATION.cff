@@ -9,6 +9,7 @@ authors:
 version: 0.2.0
 date-released: 2026-11-29
 license: Apache-2.0
+doi: "10.5281/zenodo.25198330"
 repository-code: "https://github.com/ASM-21/reopt-billcheck"
 url: "https://github.com/ASM-21/reopt-billcheck"
 abstract: >-
