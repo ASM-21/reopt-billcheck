@@ -19,6 +19,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from billcheck import TARIFF, attribute, load, reopt, year_one_bill  # noqa: E402
 from billcheck.calendar import timeline  # noqa: E402
+from billcheck.exclude import is_excluded_utility  # noqa: E402
 
 ARCHIVE, REOPT, OUT = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3])
 PWF = float(sys.argv[4]) if len(sys.argv) > 4 else 16.94191  # REopt default Financial inputs
@@ -39,7 +40,7 @@ t0 = time.time()
 files = sorted(ARCHIVE.glob("*.json"))
 for i, f in enumerate(files):
     it = json.loads(f.read_text())["items"][0]
-    if "PPL Electric" in it.get("utility", ""):
+    if is_excluded_utility(it.get("utility", "")):
         skipped["excluded_utility"] += 1
         continue
     units = {t.get("unit", "kWh") for p in it["energyratestructure"] for t in p}

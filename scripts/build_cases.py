@@ -7,7 +7,8 @@ from the build machine):
 Loads are REopt's own DOE reference building shapes for Baltimore, scaled.
 
 Usage: python -I scripts/build_cases.py <REopt.jl dir> <REopt_API dir> <openei_rates dir> <out dir>
-PPL Electric Utilities rates are excluded on purpose (author's employer).
+Rates from the author's employer are excluded on purpose (billcheck/exclude.py);
+this work is separate and nothing from the employer is connected or used.
 """
 from __future__ import annotations
 
@@ -22,12 +23,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from billcheck import load  # noqa: E402
 from billcheck.urdb import api_shape  # noqa: E402
 from billcheck.calendar import timeline  # noqa: E402
+from billcheck.exclude import is_excluded_utility  # noqa: E402
 
 REOPT, REOPT_API, ARCHIVE, OUT = (Path(a) for a in sys.argv[1:5])
 OUT.mkdir(parents=True, exist_ok=True)
 (OUT / "rates").mkdir(exist_ok=True)
 (OUT / "loads").mkdir(exist_ok=True)
-EXCLUDE = ("PPL Electric",)
 
 
 def shape(name: str) -> np.ndarray:
@@ -55,7 +56,7 @@ cases, loads_written = [], {}
 
 
 def add(cid, rate: dict, load_name, load_kw, year=2023, sph=1, why="", source=""):
-    if any(x in rate.get("utility", "") for x in EXCLUDE):
+    if is_excluded_utility(rate.get("utility", "")):
         return
     rate = api_shape(rate)
     rp = OUT / "rates" / f"{cid}.json"
@@ -102,7 +103,7 @@ add("reopt_leap_2023", leap, "office", office, year=2023, why="leap-year fixture
 recs = {}
 for f in sorted(ARCHIVE.glob("*.json")):
     it = json.loads(f.read_text())["items"][0]
-    if any(x in it.get("utility", "") for x in EXCLUDE):
+    if is_excluded_utility(it.get("utility", "")):
         continue
     recs[f.name] = it
 
