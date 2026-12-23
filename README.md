@@ -65,7 +65,7 @@ python -I scripts/summarize_archive.py results/archive
 ## Layout
 
 ```
-billcheck/        calculator: urdb.py (load), calendar.py (REopt's 8760 layout), bill.py (bill, conventions, attribution)
+billcheck/        calculator: urdb.py (load), calendar.py (REopt's 8760 layout), bill.py (bill, conventions, attribution), exclude.py (employer-rate exclusion)
 tests/            hand-computed checks
 reopt_driver/     Julia script that runs REopt on every case
 scripts/          case builder, cross-check, archive-wide impact, summary
@@ -77,7 +77,7 @@ third_party/      licenses for redistributed fixtures and rates
 
 ## Data
 
-Rates: REopt.jl test fixtures (Apache-2.0), REopt_API test fixtures (BSD-3-Clause), and OpenStudio-HPXML's `openei_rates.zip` (BSD-3-Clause, built from URDB, which OpenEI publishes under CC0). Loads: REopt.jl's DOE reference building profiles for Baltimore, scaled. OpenEI itself was not reachable from the build machine, which is why the archive is the residential sample; rates with demand charges come from the REopt fixtures. One rate from the author's employer is excluded from every run.
+Rates: REopt.jl test fixtures (Apache-2.0), REopt_API test fixtures (BSD-3-Clause), and OpenStudio-HPXML's `openei_rates.zip` (BSD-3-Clause, built from URDB, which OpenEI publishes under CC0). Loads: REopt.jl's DOE reference building profiles for Baltimore, scaled. OpenEI itself was not reachable from the build machine, which is why the archive is the residential sample; rates with demand charges come from the REopt fixtures. One rate from the author's employer is excluded from every run (`billcheck/exclude.py`, matched by hash so the name is not written here); this work is separate and nothing from the employer is connected or used.
 
 ## License
 

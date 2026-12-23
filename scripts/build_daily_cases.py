@@ -9,6 +9,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from billcheck.exclude import is_excluded_utility  # noqa: E402
 from billcheck.urdb import api_shape  # noqa: E402
 
 ARCHIVE, BASE, OUT = (Path(a) for a in sys.argv[1:4])
@@ -19,7 +20,7 @@ cases = []
 for f in sorted(ARCHIVE.glob("*.json")):
     it = json.loads(f.read_text())["items"][0]
     units = {t.get("unit", "kWh") for p in it["energyratestructure"] for t in p}
-    if "kWh daily" not in units or "PPL Electric" in it.get("utility", ""):
+    if "kWh daily" not in units or is_excluded_utility(it.get("utility", "")):
         continue
     rid = f"daily_{len(cases) // 2}"
     (OUT / "rates" / f"{rid}.json").write_text(json.dumps(api_shape(it)))
